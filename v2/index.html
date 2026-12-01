@@ -75,7 +75,10 @@ h1,h2,h3,p{margin:0}
 .ch p{margin-top:28px;font-size:clamp(15px,1.15vw,18px);line-height:1.65;max-width:42ch;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .plate{margin:0;position:absolute;right:calc(var(--gut) + 3vw);top:0;bottom:0;width:min(30vw,64vh*.66);display:flex;flex-direction:column;justify-content:center;padding-top:40px}
-.frame{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:.66;box-shadow:0 40px 80px -40px rgba(20,0,6,.7);background:var(--deep)}
+.frame{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:.66;box-shadow:0 60px 110px -40px rgba(20,0,6,.8),0 0 0 1px rgba(255,250,237,.06);background:var(--deep)}
+.plate{perspective:1400px}
+.floaty{transform-style:preserve-3d;animation:floaty 7s ease-in-out infinite;will-change:transform}
+@keyframes floaty{0%,100%{transform:translate3d(0,0,0) rotateX(3deg) rotateY(-4deg)}50%{transform:translate3d(0,-16px,0) rotateX(-2deg) rotateY(4deg)}}
 .frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
 .chapnav{position:absolute;z-index:5;left:var(--gut);right:var(--gut);bottom:24px;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
@@ -202,7 +205,7 @@ h1,h2,h3,p{margin:0}
 @media (max-width:860px){.lb-cap{display:none}}
 
 .js .rv{opacity:0;transform:translateY(28px)}
-@media (prefers-reduced-motion:reduce){.grain{animation:none}.js .rv{opacity:1;transform:none}.statement .w{opacity:1}}
+@media (prefers-reduced-motion:reduce){.grain,.floaty{animation:none}.js .rv{opacity:1;transform:none}.statement .w{opacity:1}}
 </style>
 </head>
 <body>
@@ -215,7 +218,7 @@ h1,h2,h3,p{margin:0}
     <a href="#services">Services</a>
     <a href="#work">Work</a>
     <a href="#process">Process</a>
-    <a class="btn btn-red mailto" href="mailto:vrushaliwagle2@gmail.com">Contact</a>
+    <a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Contact</a>
   </nav>
 </header>
 
@@ -226,9 +229,9 @@ h1,h2,h3,p{margin:0}
     <div class="ch-copy">
       <h1 class="display"><span class="ln"><span>We bring</span></span><span class="ln"><span>products</span></span><span class="ln"><span class="acc">to life.</span></span></h1>
       <p class="fx">A creative AI video studio. We turn product images and ideas into scroll-stopping video ads, with no traditional shoot.</p>
-      <div class="ctas fx"><a class="btn btn-red" href="#work">See the work <span class="arr">→</span></a><a class="btn btn-line mailto" href="mailto:vrushaliwagle2@gmail.com"><span>Start a project</span></a></div>
+      <div class="ctas fx"><a class="btn btn-red" href="#work">See the work <span class="arr">→</span></a><a class="btn btn-line mailto" href="mailto:novavisuals@gmail.com"><span>Start a project</span></a></div>
     </div>
-    <figure class="plate"><div class="frame"><video src="../assets/video/a-hd.mp4" poster="../assets/video/a-hd.jpg" muted loop playsinline autoplay preload="auto" aria-label="Gold perfume film"></video></div>
+    <figure class="plate"><div class="floaty"><div class="frame"><video src="../assets/video/a-hd.mp4" poster="../assets/video/a-hd.jpg" muted loop playsinline autoplay preload="auto" aria-label="Gold perfume film"></video></div></div>
       <figcaption class="cap"><span>Gilded</span><span>Product film</span></figcaption></figure>
   </article>
 
@@ -237,8 +240,8 @@ h1,h2,h3,p{margin:0}
       <h2 class="display"><span class="ln"><span>One photo.</span></span><span class="ln"><span>A whole</span></span><span class="ln"><span class="acc">story.</span></span></h2>
       <p class="fx">Send us your product images. We build the light, the scenes and the pace around them, and turn them into a film.</p>
     </div>
-    <figure class="plate"><div class="frame"><video data-src="../assets/video/corridor.mp4" poster="../assets/video/corridor.jpg" muted loop playsinline preload="none" aria-label="Red perfume film"></video></div>
-      <figcaption class="cap"><span>Fragrance Campaign</span><span>Campaign film</span></figcaption></figure>
+    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="../assets/video/corridor.mp4" poster="../assets/video/corridor.jpg" muted loop playsinline preload="none" aria-label="Red perfume film"></video></div></div>
+      <figcaption class="cap"><span>Striding</span><span>Fragrance film</span></figcaption></figure>
   </article>
 
   <article class="ch">
@@ -246,16 +249,16 @@ h1,h2,h3,p{margin:0}
       <h2 class="display"><span class="ln"><span>Any product.</span></span><span class="ln"><span>Any idea.</span></span><span class="ln"><span class="acc">On screen.</span></span></h2>
       <p class="fx">Beauty, food, fashion, tech or services. If it can be imagined, we can create it.</p>
     </div>
-    <figure class="plate"><div class="frame"><video data-src="../assets/video/crimson.mp4" poster="../assets/video/crimson.jpg" muted loop playsinline preload="none" aria-label="Rose film"></video></div>
+    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="../assets/video/crimson.mp4" poster="../assets/video/crimson.jpg" muted loop playsinline preload="none" aria-label="Rose film"></video></div></div>
       <figcaption class="cap"><span>Crimson</span><span>Concept film</span></figcaption></figure>
   </article>
 
   <article class="ch">
     <div class="ch-copy">
       <h2 class="display"><span class="ln"><span>Your product.</span></span><span class="ln"><span>Our creativity.</span></span><span class="ln"><span class="acc">Our story.</span></span></h2>
-      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:vrushaliwagle2@gmail.com">Start a project <span class="arr">→</span></a></div>
+      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Start a project <span class="arr">→</span></a></div>
     </div>
-    <figure class="plate"><div class="frame"><img src="../assets/video/a-hd.jpg" alt="Gold perfume bottle surrounded by light"></div>
+    <figure class="plate"><div class="floaty"><div class="frame"><img src="../assets/video/a-hd.jpg" alt="Gold perfume bottle surrounded by light"></div></div>
       <figcaption class="cap"><span>Gilded</span><span>Still</span></figcaption></figure>
   </article>
 
@@ -310,10 +313,10 @@ h1,h2,h3,p{margin:0}
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Gilded</b></div></div>
       </button>
-      <button class="reel rv" data-src="../assets/video/corridor.mp4" data-title="Fragrance Campaign" aria-label="Play film: Fragrance Campaign">
+      <button class="reel rv" data-src="../assets/video/corridor.mp4" data-title="Striding" aria-label="Play film: Striding">
         <div class="media"><img src="../assets/video/corridor.jpg" alt="" loading="lazy"><video data-src="../assets/video/corridor.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <div class="meta"><b>Fragrance Campaign</b></div></div>
+          <div class="meta"><b>Striding</b></div></div>
       </button>
       <button class="reel rv" data-src="../assets/video/crimson.mp4" data-title="Crimson" aria-label="Play film: Crimson">
         <div class="media"><img src="../assets/video/crimson.jpg" alt="" loading="lazy"><video data-src="../assets/video/crimson.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
@@ -347,7 +350,7 @@ h1,h2,h3,p{margin:0}
   <div class="wrap">
     <h2 class="display rv">Let's turn your products into <span class="acc">visual experiences.</span></h2>
     <p class="rv">Looking for creative AI video ads for your brand? We're available for brand collaborations and creative projects.</p>
-    <a class="mail mailto rv" href="mailto:vrushaliwagle2@gmail.com">vrushaliwagle2@gmail.com <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    <a class="mail mailto rv" href="mailto:novavisuals@gmail.com">novavisuals@gmail.com <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
   </div>
 </section>
 </main>
@@ -363,6 +366,16 @@ h1,h2,h3,p{margin:0}
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* every film fades softly as it loops, so no cut ever lands hard */
+  document.querySelectorAll('video[loop]').forEach(v => {
+    v.style.transition = 'opacity .55s ease';
+    v.addEventListener('timeupdate', () => {
+      if (!v.duration) return;
+      const t = v.currentTime;
+      v.style.opacity = t > v.duration - .6 ? '0' : '1';
+    });
+  });
   const hover = matchMedia('(hover: hover)').matches;
   const nav = document.getElementById('nav');
 
@@ -438,17 +451,18 @@ h1,h2,h3,p{margin:0}
     chs.forEach((c, i) => {
       if (!i) return;
       const p = parts(c);
-      gsap.set(p.lines, { yPercent: 110 });
+      gsap.set(p.lines, { autoAlpha: 0, yPercent: 30, filter: 'blur(12px)' });
       gsap.set(p.fx, { autoAlpha: 0, y: 24 });
-      gsap.set(p.frame, { clipPath: HIDE_R });
+      gsap.set(p.plate, { autoAlpha: 0, rotationY: 50, z: -260, scale: .9 });
       gsap.set(p.cap, { autoAlpha: 0 });
     });
+    gsap.set(chs.map(c => c.querySelector('.plate')), { transformPerspective: 1400 });
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: story, start: 'top top', end: () => '+=' + innerHeight * N * 1.1,
-        pin: true, scrub: 0.8, invalidateOnRefresh: true,
-        snap: { snapTo: 'labelsDirectional', duration: { min: .4, max: .9 }, delay: .08, ease: 'power2.inOut' },
+        pin: true, scrub: 1.2, invalidateOnRefresh: true,
+        snap: { snapTo: 'labelsDirectional', duration: { min: .7, max: 1.4 }, delay: .1, ease: 'power2.inOut' },
         onUpdate(self) { setChapter(Math.round(self.progress * N)); bar.style.transform = `scaleX(${self.progress})`; }
       }
     });
@@ -456,14 +470,13 @@ h1,h2,h3,p{margin:0}
     for (let i = 1; i <= N; i++) {
       const t = i - 1, a = parts(chs[i - 1]), b = parts(chs[i]);
       tl.to(story, { '--bg': SC[i].bg, '--ink': SC[i].ink, '--accent': SC[i].ac, duration: .6, ease: 'power1.inOut' }, t + .2)
-        .fromTo(a.lines, { yPercent: 0 }, { yPercent: -110, duration: .35, stagger: .03, ease: 'power2.in', immediateRender: false }, t + .05)
+        .fromTo(a.lines, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)' }, { autoAlpha: 0, yPercent: -20, filter: 'blur(12px)', duration: .45, stagger: .04, ease: 'power2.inOut', immediateRender: false }, t + .05)
         .fromTo(a.fx, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: .3, ease: 'power2.in', immediateRender: false }, t + .05)
         .fromTo(a.cap, { autoAlpha: .7 }, { autoAlpha: 0, duration: .2, immediateRender: false }, t + .05)
-        .fromTo(a.frame, { clipPath: SHOW }, { clipPath: HIDE_L, duration: .6, ease: 'power3.inOut', immediateRender: false }, t + .15)
-        .fromTo(a.plate, { xPercent: 0 }, { xPercent: -14, duration: .6, ease: 'power3.inOut', immediateRender: false }, t + .15)
-        .fromTo(b.frame, { clipPath: HIDE_R }, { clipPath: SHOW, duration: .6, ease: 'power3.inOut' }, t + .3)
-        .fromTo(b.img, { scale: 1.25 }, { scale: 1, duration: .8, ease: 'power2.out' }, t + .3)
-        .to(b.lines, { yPercent: 0, duration: .45, stagger: .05, ease: 'power3.out' }, t + .5)
+        .fromTo(a.plate, { autoAlpha: 1, rotationY: 0, z: 0, scale: 1 }, { autoAlpha: 0, rotationY: -50, z: -260, scale: .9, duration: .75, ease: 'power2.inOut', immediateRender: false }, t + .1)
+        .fromTo(b.plate, { autoAlpha: 0, rotationY: 50, z: -260, scale: .9 }, { autoAlpha: 1, rotationY: 0, z: 0, scale: 1, duration: .85, ease: 'power3.out' }, t + .35)
+        .fromTo(b.img, { scale: 1.18 }, { scale: 1, duration: 1, ease: 'power2.out' }, t + .35)
+        .to(b.lines, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: .55, stagger: .07, ease: 'power3.out' }, t + .55)
         .to(b.fx, { autoAlpha: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, t + .6)
         .to(b.cap, { autoAlpha: .7, duration: .3 }, t + .8)
         .addLabel('c' + i, i);

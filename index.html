@@ -233,7 +233,7 @@ h1,h2,h3,p{margin:0}
     <a href="#services">Services</a>
     <a href="#work">Work</a>
     <a href="#process">Process</a>
-    <a class="btn btn-red mailto" href="mailto:vrushaliwagle2@gmail.com">Contact</a>
+    <a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Contact</a>
   </nav>
 </header>
 
@@ -254,7 +254,7 @@ h1,h2,h3,p{margin:0}
   <div class="cp cp1">
     <div class="txt">
       <p class="lead"><span class="ln"><span>One photo.</span></span><span class="ln"><span>A whole story.</span></span><span class="ln"><span class="soft">We build the light, the scenes</span></span><span class="ln"><span class="soft">and the pace around your product,</span></span><span class="ln"><span class="soft">then turn it into a film.</span></span></p>
-      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:vrushaliwagle2@gmail.com">Start a project <span class="arr">→</span></a></div>
+      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Start a project <span class="arr">→</span></a></div>
     </div>
   </div>
 
@@ -264,7 +264,7 @@ h1,h2,h3,p{margin:0}
 
   <div class="cp cp3">
     <div class="end"><h2><span class="ln"><span class="mute">Your product.</span></span><span class="ln"><span class="mute">Our creativity.</span></span><span class="ln"><span>Our story.</span></span></h2>
-      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:vrushaliwagle2@gmail.com">Start a project <span class="arr">→</span></a></div></div>
+      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Start a project <span class="arr">→</span></a></div></div>
   </div>
 
   <div class="chapnav" aria-label="Scenes">
@@ -324,10 +324,10 @@ h1,h2,h3,p{margin:0}
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Gilded</b></div></div>
       </button>
-      <button class="reel rv" data-src="assets/video/corridor.mp4" data-h="752" data-title="Fragrance Campaign" aria-label="Play film: Fragrance Campaign">
+      <button class="reel rv" data-src="assets/video/corridor.mp4" data-h="752" data-title="Striding" aria-label="Play film: Striding">
         <div class="media"><img class="cover" src="assets/video/corridor.jpg" alt="" loading="lazy"><video data-src="assets/video/corridor.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <div class="meta"><b>Fragrance Campaign</b></div></div>
+          <div class="meta"><b>Striding</b></div></div>
       </button>
       <button class="reel rv" data-src="assets/video/crimson.mp4" data-h="752" data-title="Crimson" aria-label="Play film: Crimson">
         <div class="media"><img class="cover" src="assets/video/crimson.jpg" alt="" loading="lazy"><video data-src="assets/video/crimson.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
@@ -361,7 +361,7 @@ h1,h2,h3,p{margin:0}
   <div class="wrap">
     <h2 class="display rv">Let's turn your products into <span class="acc">visual experiences.</span></h2>
     <p class="rv">Looking for creative AI video ads for your brand? We're available for brand collaborations and creative projects.</p>
-    <a class="mail mailto rv" href="mailto:vrushaliwagle2@gmail.com">vrushaliwagle2@gmail.com <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    <a class="mail mailto rv" href="mailto:novavisuals@gmail.com">novavisuals@gmail.com <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
   </div>
 </section>
 </main>
@@ -377,6 +377,16 @@ h1,h2,h3,p{margin:0}
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* every film fades softly as it loops, so no cut ever lands hard */
+  document.querySelectorAll('video[loop]').forEach(v => {
+    v.style.transition = 'opacity .55s ease';
+    v.addEventListener('timeupdate', () => {
+      if (!v.duration) return;
+      const t = v.currentTime;
+      v.style.opacity = t > v.duration - .6 ? '0' : '1';
+    });
+  });
   const hover = matchMedia('(hover: hover)').matches;
   const nav = document.getElementById('nav');
 
@@ -517,8 +527,8 @@ h1,h2,h3,p{margin:0}
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: story, start: 'top top', end: () => '+=' + innerHeight * 3 * 1.15,
-          pin: true, scrub: 0.9, invalidateOnRefresh: true,
-          snap: { snapTo: 'labelsDirectional', duration: { min: .5, max: 1 }, delay: .06, ease: 'power3.inOut' },
+          pin: true, scrub: 1.2, invalidateOnRefresh: true,
+          snap: { snapTo: 'labelsDirectional', duration: { min: .7, max: 1.4 }, delay: .1, ease: 'power2.inOut' },
           onUpdate(self) { setScene(Math.round(self.progress * 3)); bar.style.transform = `scaleX(${self.progress})`; }
         }
       });
