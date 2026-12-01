@@ -451,7 +451,7 @@ h1,h2,h3,p{margin:0}
     chs.forEach((c, i) => {
       if (!i) return;
       const p = parts(c);
-      gsap.set(p.lines, { autoAlpha: 0, yPercent: 30, filter: 'blur(12px)' });
+      gsap.set(p.lines, { autoAlpha: 0, yPercent: 45 });
       gsap.set(p.fx, { autoAlpha: 0, y: 24 });
       gsap.set(p.plate, { autoAlpha: 0, rotationY: 50, z: -260, scale: .9 });
       gsap.set(p.cap, { autoAlpha: 0 });
@@ -470,13 +470,13 @@ h1,h2,h3,p{margin:0}
     for (let i = 1; i <= N; i++) {
       const t = i - 1, a = parts(chs[i - 1]), b = parts(chs[i]);
       tl.to(story, { '--bg': SC[i].bg, '--ink': SC[i].ink, '--accent': SC[i].ac, duration: .6, ease: 'power1.inOut' }, t + .2)
-        .fromTo(a.lines, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)' }, { autoAlpha: 0, yPercent: -20, filter: 'blur(12px)', duration: .45, stagger: .04, ease: 'power2.inOut', immediateRender: false }, t + .05)
+        .fromTo(a.lines, { autoAlpha: 1, yPercent: 0 }, { autoAlpha: 0, yPercent: -35, duration: .55, stagger: .05, ease: 'sine.inOut', immediateRender: false }, t + .05)
         .fromTo(a.fx, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: .3, ease: 'power2.in', immediateRender: false }, t + .05)
         .fromTo(a.cap, { autoAlpha: .7 }, { autoAlpha: 0, duration: .2, immediateRender: false }, t + .05)
         .fromTo(a.plate, { autoAlpha: 1, rotationY: 0, z: 0, scale: 1 }, { autoAlpha: 0, rotationY: -50, z: -260, scale: .9, duration: .75, ease: 'power2.inOut', immediateRender: false }, t + .1)
         .fromTo(b.plate, { autoAlpha: 0, rotationY: 50, z: -260, scale: .9 }, { autoAlpha: 1, rotationY: 0, z: 0, scale: 1, duration: .85, ease: 'power3.out' }, t + .35)
         .fromTo(b.img, { scale: 1.18 }, { scale: 1, duration: 1, ease: 'power2.out' }, t + .35)
-        .to(b.lines, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: .55, stagger: .07, ease: 'power3.out' }, t + .55)
+        .to(b.lines, { autoAlpha: 1, yPercent: 0, duration: .75, stagger: .08, ease: 'power2.out' }, t + .5)
         .to(b.fx, { autoAlpha: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, t + .6)
         .to(b.cap, { autoAlpha: .7, duration: .3 }, t + .8)
         .addLabel('c' + i, i);
