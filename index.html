@@ -435,7 +435,8 @@ h1,h2,h3,p{margin:0}
     });
   };
   fmtBtns.forEach(b => b.addEventListener('click', () => setFmt(b.dataset.fmt, true)));
-  requestAnimationFrame(() => moveBar(fmtBtns[0]));
+  const syncBar = () => moveBar(fmtBtns.find(b => b.getAttribute('aria-pressed') === 'true'));
+  requestAnimationFrame(syncBar); if (document.fonts) document.fonts.ready.then(syncBar);
   addEventListener('resize', () => moveBar(fmtBtns.find(b => b.getAttribute('aria-pressed') === 'true')));
 
   /* statement: split words */
