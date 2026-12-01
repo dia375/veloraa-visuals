@@ -69,7 +69,8 @@ h1,h2,h3,p{margin:0}
 .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fr-a{--ar:1088/1712;--h:min(80vh,760px)}
 .fr-b{--ar:480/752;--h:min(60vh,540px)}
-.fr-c{--ar:320/800;--h:min(64vh,560px)}
+.fr-c{--ar:1088/1712;--h:min(64vh,580px)}
+.fr-c video,.reel.unsqueeze video,.reel.unsqueeze img.cover{object-fit:fill}
 .cp{position:absolute;inset:0;pointer-events:none}
 .cp.on{pointer-events:auto}
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
@@ -108,7 +109,7 @@ h1,h2,h3,p{margin:0}
 .chapnav .bar{flex:1;height:1.5px;background:color-mix(in srgb,currentColor 22%,transparent);position:relative;min-width:40px}
 .chapnav .bar i{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0)}
 @media (max-width:900px){
-  .fr-a{--h:min(52svh,520px)}.fr-b{--h:min(38svh,340px)}.fr-c{--h:min(42svh,360px)}
+  .fr-a{--h:min(52svh,520px)}.fr-b{--h:min(38svh,340px)}.fr-c{--h:min(38svh,330px)}
       .big{left:var(--gut);right:var(--gut);text-align:left;bottom:70px}
   .big h1{font-size:clamp(34px,10vw,52px)}
   .cue-wrap{display:none}
@@ -158,8 +159,6 @@ h1,h2,h3,p{margin:0}
 .reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .reel img.cover{z-index:1;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
 .reel.playing img.cover{opacity:0}
-.reel img.fill{filter:blur(26px) saturate(1.2);transform:scale(1.25);opacity:.85}
-.reel.fit video,.reel.fit img.cover{object-fit:contain}
 .reel .media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 60%,rgba(29,43,74,.75));pointer-events:none}
 .reel .shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 50% at var(--mx,50%) var(--my,30%),rgba(247,241,227,.22),transparent 70%);opacity:0;transition:opacity .5s}
 .reel:hover .shine{opacity:1}
@@ -321,8 +320,8 @@ h1,h2,h3,p{margin:0}
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Unexplained</b></div></div>
       </button>
-      <button class="reel rv fit" data-start="5" data-src="assets/video/c.mp4" data-h="800" data-title="Crimson" aria-label="Play film: Crimson">
-        <div class="media"><img class="fill" src="assets/video/c.jpg" alt="" aria-hidden="true" loading="lazy"><img class="cover" src="assets/video/c.jpg" alt="" loading="lazy"><video data-src="assets/video/c.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+      <button class="reel rv unsqueeze" data-start="5" data-src="assets/video/c.mp4" data-h="800" data-unsqueeze="1" data-title="Crimson" aria-label="Play film: Crimson">
+        <div class="media"><img class="cover" src="assets/video/c.jpg" alt="" loading="lazy"><video data-src="assets/video/c.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Crimson</b></div></div>
       </button>
@@ -393,6 +392,8 @@ h1,h2,h3,p{margin:0}
   const open = r => {
     last = r; lbv.src = r.dataset.src; cap.textContent = r.dataset.title;
     lbv.style.height = `min(88svh, ${Math.round((+r.dataset.h || 900) * 1.1)}px)`;
+    const sq = r.dataset.unsqueeze === '1';
+    lbv.style.aspectRatio = sq ? '1088 / 1712' : ''; lbv.style.objectFit = sq ? 'fill' : '';
     lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbv.muted = false; lbv.currentTime = 0; lbv.play().catch(() => {}); document.getElementById('lbClose').focus();
   };
   const close = () => { lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); };
@@ -479,8 +480,8 @@ h1,h2,h3,p{margin:0}
         a0: { x: vw(0), y: vh(-4), scale: 1 },
         a1: { x: vw(0), y: vh(-17), scale: .8 },
         b2: { x: vw(-20), y: vh(12), scale: 1 },
-        c2: { x: vw(23), y: vh(16), scale: 1 },
-        c3: { x: vw(0), y: vh(-12), scale: 1 },
+        c2: { x: vw(22), y: vh(16), scale: 1 },
+        c3: { x: vw(0), y: vh(-12), scale: 1.15 },
       };
       gsap.set(frA, P.a0);
       gsap.set(frB, { ...P.b2, y: vh(70) });
