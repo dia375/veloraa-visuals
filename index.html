@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://dia375.github.io/visuals-by-vrushali/assets/share.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2E3D46">
+<meta name="theme-color" content="#7B2D5B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@ h1,h2,h3,p{margin:0}
 @media (max-width:760px){.nav nav a:not(.btn){display:none}}
 
 /* ---------- STORY (Version 4 scene engine) ---------- */
-#story{--bg:#2E3D46;--ink:#AADBEA;--accent:#E9D66B;position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg);color:var(--ink)}
+#story{--bg:#7B2D5B;--ink:#AADBEA;--accent:#E9D66B;position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg);color:var(--ink)}
 .ch{position:absolute;inset:0;pointer-events:none}
 .ch.on{pointer-events:auto}
 .ch-copy{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(640px,48vw)}
@@ -275,7 +275,7 @@ h1,h2,h3,p{margin:0}
   <article class="ch">
     <div class="ch-copy">
       <h2 class="display"><span class="ln"><span>Your product.</span></span><span class="ln"><span>Our creativity.</span></span><span class="ln"><span class="acc">Our story.</span></span></h2>
-      <div class="ctas fx"><a class="btn btn-red on-light mailto" href="mailto:novavisuals@gmail.com">Start a project <span class="arr">→</span></a></div>
+      <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Start a project <span class="arr">→</span></a></div>
     </div>
     <figure class="plate"><div class="floaty"><div class="frame"><video data-src="assets/video/adorned.mp4" poster="assets/video/adorned.jpg" muted loop playsinline preload="none" aria-label="Model wearing emerald earrings and necklace" style="object-position:50% 40%"></video></div></div>
       <figcaption class="cap"><span>Adorned</span><span>Jewellery film</span></figcaption></figure>
@@ -474,10 +474,10 @@ h1,h2,h3,p{margin:0}
   const chVid = chs.map(c => c.querySelector('video'));
   const dots = [...document.querySelectorAll('.chapnav button')];
   const SC = [
-    { bg: '#2E3D46', ink: '#AADBEA', ac: '#E9D66B' },
     { bg: '#7B2D5B', ink: '#AADBEA', ac: '#E9D66B' },
-    { bg: '#355A50', ink: '#AADBEA', ac: '#E9D66B' },
     { bg: '#AADBEA', ink: '#2E3D46', ac: '#7B2D5B' },
+    { bg: '#355A50', ink: '#AADBEA', ac: '#E9D66B' },
+    { bg: '#2E3D46', ink: '#AADBEA', ac: '#E9D66B' },
   ];
   const N = chs.length - 1;
   const parts = c => ({ lines: c.querySelectorAll('.ln>span'), fx: c.querySelectorAll('.fx'), frame: c.querySelector('.frame'), img: c.querySelector('.frame video, .frame img'), plate: c.querySelector('.plate'), cap: c.querySelector('.cap') });
@@ -489,7 +489,7 @@ h1,h2,h3,p{margin:0}
     dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
     chVid.forEach((v, k) => { if (!v) return; if (k === i && !reduce) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
     nav.style.color = SC[i].ink;
-    nav.classList.toggle('light', i === 3);
+    nav.classList.toggle('light', i === 1);
     nav.style.setProperty('--dot', SC[i].ac);
   };
   setChapter(0);
