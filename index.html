@@ -76,16 +76,14 @@ h1,h2,h3,p{margin:0}
 .ln>span{display:block}
 /* 01 */
 .cp0{color:var(--cream)}
-.cp0 .intro{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);max-width:300px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(247,241,227,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;font-weight:500;letter-spacing:.04em}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--red);display:block}
-.cp0 .intro p{margin-top:16px;font-size:15px;line-height:1.55;color:rgba(247,241,227,.9)}
 .cp0 .ctas{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .big{position:absolute;right:var(--gut);bottom:clamp(64px,9vh,100px);text-align:right;z-index:2}
 .big h1{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(42px,min(7vw,12.5vh),128px)}
 .big .mute{color:rgba(247,241,227,.55)}
+.big .sub{margin-top:22px;font-size:clamp(14px,1.05vw,17px);color:rgba(247,241,227,.78)}
 .cue-wrap{position:absolute;left:var(--gut);bottom:30px}
-.scroll-cue{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.scroll-cue{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;text-decoration:none;padding:6px 0;border-bottom:1.5px solid rgba(247,241,227,.35);transition:border-color .4s}
+.scroll-cue:hover{border-color:var(--cream)}
 .scroll-cue svg{width:14px;height:14px;animation:cue 1.8s var(--ease) infinite}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 /* 02 */
@@ -103,7 +101,7 @@ h1,h2,h3,p{margin:0}
 .cp3 h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(34px,min(5.4vw,10vh),100px)}
 .cp3 h2 .mute{color:rgba(247,241,227,.55)}
 .cp3 .ctas{margin-top:30px}
-.chapnav{position:absolute;z-index:5;left:calc(var(--gut) + 140px);right:var(--gut);bottom:24px;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);color:var(--navc,var(--cream));transition:color .5s}
+.chapnav{position:absolute;z-index:5;left:calc(var(--gut) + 170px);right:var(--gut);bottom:24px;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);color:var(--navc,var(--cream));transition:color .5s}
 .chapnav button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.5;transition:opacity .4s;padding:6px 0;display:flex;gap:8px}
 .chapnav button[aria-current=true]{opacity:1}
 .chapnav button:hover{opacity:.9}
@@ -111,9 +109,7 @@ h1,h2,h3,p{margin:0}
 .chapnav .bar i{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0)}
 @media (max-width:900px){
   .fr-a{--h:min(52svh,520px)}.fr-b{--h:min(38svh,340px)}.fr-c{--h:min(42svh,360px)}
-  .cp0 .intro{top:94px;transform:none;max-width:none;right:var(--gut)}
-  .cp0 .intro p,.cp0 .ctas{display:none}
-  .big{left:var(--gut);right:var(--gut);text-align:left;bottom:70px}
+      .big{left:var(--gut);right:var(--gut);text-align:left;bottom:70px}
   .big h1{font-size:clamp(34px,10vw,52px)}
   .cue-wrap{display:none}
   .cp1 .txt{left:var(--gut);top:auto;bottom:72px;transform:none}
@@ -152,31 +148,31 @@ h1,h2,h3,p{margin:0}
 .ways svg{width:22px;height:22px;display:block}
 @media (max-width:760px){.ways li{grid-template-columns:1fr;gap:6px;padding:22px 0}.ways .arr{display:none}}
 
-/* work: each film at its own shape, one shared height so nothing is enlarged past its source */
+/* work: floating 3D cards, one shape; a slimmer film plays at its true ratio over a soft blurred fill */
 #work{background:var(--blue)}
-.reels{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,2.2vw,32px);margin-top:clamp(50px,6vw,84px);perspective:1600px;--rh:min(62vh,560px)}
-.reel{all:unset;cursor:pointer;display:block;position:relative;transform-style:preserve-3d;flex:none}
-.reel:nth-child(2){margin-bottom:clamp(30px,6vh,70px)}
-.reel .media{position:relative;height:var(--rh);aspect-ratio:var(--ar);overflow:hidden;border-radius:16px;background:var(--ink);box-shadow:0 50px 100px -40px rgba(29,43,74,.55)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,36px);margin-top:clamp(50px,6vw,84px);align-items:start;perspective:1600px;max-width:1180px;margin-left:auto;margin-right:auto}
+.reel{all:unset;cursor:pointer;display:block;position:relative;transform-style:preserve-3d}
+.reel:nth-child(2){margin-top:clamp(40px,8vw,120px)}
+.reel:nth-child(3){margin-top:clamp(20px,4vw,60px)}
+.reel .media{position:relative;aspect-ratio:1088/1712;overflow:hidden;border-radius:16px;background:var(--ink);box-shadow:0 60px 110px -40px rgba(29,43,74,.6)}
 .reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.reel img{z-index:1;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
-.reel.playing img{opacity:0}
+.reel img.cover{z-index:1;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.reel.playing img.cover{opacity:0}
+.reel img.fill{filter:blur(26px) saturate(1.2);transform:scale(1.25);opacity:.85}
+.reel.fit video,.reel.fit img.cover{object-fit:contain}
 .reel .media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 60%,rgba(29,43,74,.75));pointer-events:none}
 .reel .shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 50% at var(--mx,50%) var(--my,30%),rgba(247,241,227,.22),transparent 70%);opacity:0;transition:opacity .5s}
 .reel:hover .shine{opacity:1}
-.reel:hover video,.reel:hover img{transform:scale(1.03)}
+.reel:hover video,.reel:hover img.cover{transform:scale(1.03)}
 .reel .play{position:absolute;z-index:3;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--cream);opacity:0;transform:scale(.8);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .reel .play svg{width:22px;height:22px;margin-left:3px}
 .reel:hover .play,.reel:focus-visible .play{opacity:1;transform:scale(1)}
 .reel:focus-visible .media{outline:2px solid var(--ink);outline-offset:6px}
-.reel .meta{position:absolute;z-index:3;left:16px;right:16px;bottom:14px;color:var(--cream)}
+.reel .meta{position:absolute;z-index:3;left:18px;right:18px;bottom:16px;color:var(--cream)}
 .reel .meta b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(14px,1.3vw,20px);letter-spacing:-.01em}
 @media (hover:none){.reel .play{opacity:1;transform:scale(1);width:56px;height:56px;margin:-28px 0 0 -28px}}
-@media (max-width:760px){
-  .reels{--rh:min(52svh,440px);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--gut) 30px;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut) * -1);scrollbar-width:none}
-  .reels::-webkit-scrollbar{display:none}
-  .reel{scroll-snap-align:center}.reel:nth-child(2){margin-bottom:0}
-}
+@media (max-width:860px){.reels{grid-template-columns:1fr 1fr}.reel:nth-child(2){margin-top:60px}.reel:nth-child(3){margin-top:0;grid-column:1/-1;width:60%;justify-self:center}}
+@media (max-width:560px){.reels{grid-template-columns:1fr;gap:22px}.reel:nth-child(n){margin-top:0;width:84%;justify-self:center}}
 
 /* process: 3D deck */
 #process{background:var(--ink);color:var(--cream);overflow:hidden}
@@ -249,13 +245,8 @@ h1,h2,h3,p{margin:0}
   <div class="fr fr-c"><video data-src="assets/video/c.mp4" poster="assets/video/c.jpg" muted loop playsinline preload="none" aria-label="Rose film"></video></div>
 
   <div class="cp cp0 on">
-    <div class="intro">
-      <span class="chip fx"><i></i>Creative AI video studio</span>
-      <p class="fx">Your product, filmed without a set. We turn product images and ideas into scroll-stopping video ads.</p>
-      <div class="ctas fx"><a class="btn btn-red" href="#work">See the work <span class="arr">→</span></a><a class="btn btn-line mailto" href="mailto:vrushaliwagle2@gmail.com">Start a project</a></div>
-    </div>
-    <div class="big"><h1><span class="ln"><span class="mute">We bring</span></span><span class="ln"><span>products</span></span><span class="ln"><span>to life.</span></span></h1></div>
-    <div class="cue-wrap"><div class="scroll-cue fx" aria-hidden="true">Scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div></div>
+    <div class="big"><h1><span class="ln"><span class="mute">We bring</span></span><span class="ln"><span>products</span></span><span class="ln"><span>to life.</span></span></h1><div class="sub-wrap"><p class="sub fx">A creative AI video studio. Product films, without a set.</p></div></div>
+    <div class="cue-wrap"><a class="scroll-cue fx" href="#work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
   </div>
 
   <div class="cp cp1">
@@ -320,18 +311,18 @@ h1,h2,h3,p{margin:0}
       <p class="rv">A few recent films. Tap any one to watch it with sound.</p>
     </div>
     <div class="reels">
-      <button class="reel rv" style="--ar:1088/1712" data-src="assets/video/a-hd.mp4" data-h="1712" data-title="Gilded" aria-label="Play film: Gilded">
-        <div class="media"><img src="assets/video/a-hd.jpg" alt="" loading="lazy"><video data-src="assets/video/a-hd.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+      <button class="reel rv" data-src="assets/video/a-hd.mp4" data-h="1712" data-title="Gilded" aria-label="Play film: Gilded">
+        <div class="media"><img class="cover" src="assets/video/a-hd.jpg" alt="" loading="lazy"><video data-src="assets/video/a-hd.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Gilded</b></div></div>
       </button>
-      <button class="reel rv" style="--ar:480/752" data-src="assets/video/b.mp4" data-h="752" data-title="Unexplained" aria-label="Play film: Unexplained">
-        <div class="media"><img src="assets/video/b.jpg" alt="" loading="lazy"><video data-src="assets/video/b.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+      <button class="reel rv" data-src="assets/video/b.mp4" data-h="752" data-title="Unexplained" aria-label="Play film: Unexplained">
+        <div class="media"><img class="cover" src="assets/video/b.jpg" alt="" loading="lazy"><video data-src="assets/video/b.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Unexplained</b></div></div>
       </button>
-      <button class="reel rv" style="--ar:320/800" data-start="5" data-src="assets/video/c.mp4" data-h="800" data-title="Crimson" aria-label="Play film: Crimson">
-        <div class="media"><img src="assets/video/c.jpg" alt="" loading="lazy"><video data-src="assets/video/c.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+      <button class="reel rv fit" data-start="5" data-src="assets/video/c.mp4" data-h="800" data-title="Crimson" aria-label="Play film: Crimson">
+        <div class="media"><img class="fill" src="assets/video/c.jpg" alt="" aria-hidden="true" loading="lazy"><img class="cover" src="assets/video/c.jpg" alt="" loading="lazy"><video data-src="assets/video/c.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Crimson</b></div></div>
       </button>
@@ -545,7 +536,7 @@ h1,h2,h3,p{margin:0}
       .from(vA, { scale: 1.15, duration: 2 }, 0)
       .from(amb, { opacity: 0, duration: 1.6, ease: 'power1.out' }, .2)
       .from(lines(cps[0]), { y: 180, duration: 1.3, stagger: .1 }, .5)
-      .from(['.cp0 .intro', '.cp0 .cue-wrap'], { opacity: 0, y: 40, duration: 1.1, stagger: .1 }, .8)
+      .from(['.cp0 .sub-wrap', '.cp0 .cue-wrap'], { opacity: 0, y: 30, duration: 1.1, stagger: .1 }, .9)
       .from(['.chapnav', '.nav'], { opacity: 0, duration: 1 }, 1);
   }
 
@@ -561,13 +552,14 @@ h1,h2,h3,p{margin:0}
     gsap.fromTo(li, { rotationX: -80, opacity: 0, y: 30 }, { rotationX: 0, opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: (i % 6) * .06, scrollTrigger: { trigger: li, start: 'top 92%' } });
   });
 
-  /* work: gentle 3D fan that settles with scroll, plus pointer tilt */
-  const wideWork = matchMedia('(min-width: 761px)').matches;
-  if (wideWork) gsap.utils.toArray('.reel .media').forEach((m, i) => {
+  /* work: floating 3D fan that settles as you scroll */
+  const media = gsap.utils.toArray('.reel .media');
+  const wideWork = matchMedia('(min-width: 861px)').matches;
+  media.forEach((m, i) => {
     const side = i - 1;
     gsap.fromTo(m,
-      { y: 50 + i * 16, rotationY: side * -18, rotationX: 8 },
-      { y: -30 - i * 16, rotationY: side * 4, rotationX: -3, ease: 'none', scrollTrigger: { trigger: '.reels', start: 'top bottom', end: 'bottom top', scrub: true } });
+      { y: 60 + i * 20, rotationY: wideWork ? side * -28 : 0, rotationX: 10, z: wideWork ? (side === 0 ? -120 : -40) : 0 },
+      { y: -40 - i * 20, rotationY: wideWork ? side * 8 : 0, rotationX: -4, z: 0, ease: 'none', scrollTrigger: { trigger: '.reels', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   if (hover) reels.forEach(r => {
     const shine = r.querySelector('.shine');
