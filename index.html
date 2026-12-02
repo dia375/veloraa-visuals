@@ -212,6 +212,11 @@ h1,h2,h3,p{margin:0}
 .mail .arr{transition:transform .5s var(--ease)}
 .mail:hover .arr{transform:translate(3px,-3px)}
 .mail svg{width:22px;height:22px}
+.social{margin-top:30px}
+.ig{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font-weight:600;font-size:clamp(15px,1.3vw,19px);padding:8px 2px;border-bottom:1.5px solid rgba(170,219,234,.4);transition:color .3s,border-color .3s}
+.ig svg{width:22px;height:22px}
+.ig:hover{color:var(--red-tint);border-color:var(--red-tint)}
+.ig:focus-visible{outline:2px solid var(--red-tint);outline-offset:4px}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(28,10,24,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(16px,4vw,60px)}
@@ -381,6 +386,7 @@ h1,h2,h3,p{margin:0}
     <h2 class="display rv">Let's turn your products into <span class="acc">visual experiences.</span></h2>
     <p class="rv">Looking for creative AI video ads for your brand? We're available for brand collaborations and creative projects.</p>
     <a class="mail mailto rv" href="mailto:veloraavisuals@gmail.com">veloraavisuals@gmail.com <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    <div class="social rv"><a class="ig" href="https://www.instagram.com/veloraavisuals/" target="_blank" rel="noopener" aria-label="Veloraa Visuals on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><span>@veloraavisuals</span></a></div>
   </div>
 </section>
 </main>
